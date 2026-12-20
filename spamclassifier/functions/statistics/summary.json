@@ -1,0 +1,86 @@
+{
+  "description": "Labeled SMS normalization with functions/normalization/normalize.py; no deduplication or splitting.",
+  "options": {
+    "drop_empty": false
+  },
+  "csv_format": {
+    "columns": [
+      "is_normal",
+      "text"
+    ],
+    "is_normal_values": {
+      "1": "normal/ham",
+      "0": "spam"
+    },
+    "encoding": "utf-8-sig",
+    "line_terminator": "LF"
+  },
+  "datasets": {
+    "zh": {
+      "source_file": "chinese.txt",
+      "output_file": "chinese.csv",
+      "source_sha256": "c33bde183e1a9d2aead90bac2f19524e128632c30b421cf8c3f2c655a26349b1",
+      "output_sha256": "bfc8209bf7b2cb95479d1f0088b55257b9152335e48a3509f4ca3dfda2f3ba00",
+      "statistics": {
+        "total_samples": 10973,
+        "emitted_samples": 10973,
+        "normal_samples": 3983,
+        "spam_samples": 6990,
+        "changed_samples": 9283,
+        "empty_raw_samples": 44,
+        "empty_normalized_samples": 44,
+        "dropped_empty_samples": 0,
+        "raw_total_chars": 792273,
+        "normalized_total_chars": 790610,
+        "raw_mean_chars": 72.2,
+        "normalized_mean_chars": 72.05,
+        "raw_min_chars": 0,
+        "raw_max_chars": 405,
+        "normalized_min_chars": 0,
+        "normalized_max_chars": 405
+      }
+    },
+    "en": {
+      "source_file": "english.txt",
+      "output_file": "english.csv",
+      "source_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+      "output_sha256": "73a65e68aa61a4e42dfdd6f9bbdd40172656cce5002192a1e4c61fbf86d741e5",
+      "statistics": {
+        "total_samples": 5574,
+        "emitted_samples": 5574,
+        "normal_samples": 4827,
+        "spam_samples": 747,
+        "changed_samples": 566,
+        "empty_raw_samples": 0,
+        "empty_normalized_samples": 0,
+        "dropped_empty_samples": 0,
+        "raw_total_chars": 448586,
+        "normalized_total_chars": 445755,
+        "raw_mean_chars": 80.48,
+        "normalized_mean_chars": 79.97,
+        "raw_min_chars": 2,
+        "raw_max_chars": 910,
+        "normalized_min_chars": 2,
+        "normalized_max_chars": 910
+      }
+    }
+  },
+  "total": {
+    "total_samples": 16547,
+    "emitted_samples": 16547,
+    "normal_samples": 8810,
+    "spam_samples": 7737,
+    "changed_samples": 9849,
+    "empty_raw_samples": 44,
+    "empty_normalized_samples": 44,
+    "dropped_empty_samples": 0,
+    "raw_total_chars": 1240859,
+    "normalized_total_chars": 1236365,
+    "raw_mean_chars": 74.99,
+    "normalized_mean_chars": 74.72,
+    "raw_min_chars": 0,
+    "raw_max_chars": 910,
+    "normalized_min_chars": 0,
+    "normalized_max_chars": 910
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "description": "对归一化短信数据集执行同文异标签冲突处理、精确去重和带种子的训练/验证/测试随机划分。归一化来自 functions/normalization/normalize.py，统计来自 functions/statistics/stats.py，划分来自 functions/splitting/split.py；中英文数据集分别独立划分。",
+  "paths_relative_to": "spamclassifier root",
+  "algorithm": "先按归一化后的 text 分组：默认 drop 整组丢弃同文异标签的冲突组，或 first 保留首次出现的样本；非冲突组只留首条。记去重后数量为 n，n_validation=max(1,floor(n*validation_ratio+0.5))，n_test=max(1,floor(n*test_ratio+0.5))，若两者之和超过 n-1 则从超出请求配额较多的那份开始减少；剩余为 n_train。最后 order=list(range(n)); random.Random(seed).shuffle(order)，按训练集、验证集、测试集的顺序依次切片。",
+  "options": {
+    "seed": 42,
+    "validation_ratio": 0.1,
+    "test_ratio": 0.1,
+    "drop_empty": false,
+    "deduplicate": true,
+    "conflict_policy": "drop",
+    "split_scope": "each dataset independently",
+    "stratified": false,
+    "deduplication_key": "normalized text (exact match)",
+    "python_version": "3.14.3"
+  },
+  "csv_format": {
+    "encoding": "utf-8-sig (UTF-8 with BOM)",
+    "line_endings": "LF",
+    "columns": [
+      "is_normal",
+      "text"
+    ],
+    "label_semantics": {
+      "1": "normal / ham",
+      "0": "spam"
+    }
+  },
+  "datasets": {
+    "zh": {
+      "source_file": "chinese.txt",
+      "source_path": "datasets/chinese.txt",
+      "source_sha256": "c33bde183e1a9d2aead90bac2f19524e128632c30b421cf8c3f2c655a26349b1",
+      "seed": 42,
+      "requested_validation_ratio": 0.1,
+      "requested_test_ratio": 0.1,
+      "normalized_samples": 10973,
+      "retained_samples": 7763,
+      "actual_train_ratio": 0.800077,
+      "actual_validation_ratio": 0.099961,
+      "actual_test_ratio": 0.099961,
+      "normalization_statistics": {
+        "total_samples": 10973,
+        "emitted_samples": 10973,
+        "normal_samples": 3983,
+        "spam_samples": 6990,
+        "changed_samples": 9283,
+        "empty_raw_samples": 44,
+        "empty_normalized_samples": 44,
+        "dropped_empty_samples": 0,
+        "raw_total_chars": 792273,
+        "normalized_total_chars": 790610,
+        "raw_mean_chars": 72.2,
+        "normalized_mean_chars": 72.05,
+        "raw_min_chars": 0,
+        "raw_max_chars": 405,
+        "normalized_min_chars": 0,
+        "normalized_max_chars": 405
+      },
+      "deduplication": {
+        "enabled": true,
+        "input_count": 10973,
+        "unique_count": 7764,
+        "duplicate_count": 3209,
+        "conflicting_group_count": 1,
+        "conflict_dropped_count": 1,
+        "retained_count": 7763
+      },
+      "train": {
+        "file": "chinese.csv",
+        "path": "output/train/chinese.csv",
+        "sha256": "63b423057f74f106d5e9def89e21f449d6fdcde8fb69b3f7c00619c8bbb1ef59",
+        "statistics": {
+          "samples": 6211,
+          "normal_samples": 2562,
+          "spam_samples": 3649,
+          "empty_samples": 0
+        }
+      },
+      "validation": {
+        "file": "chinese.csv",
+        "path": "output/validation/chinese.csv",
+        "sha256": "5d1f1b2083647084873c2c5b8dd323d05b746b215e125f939804f8c3da3480ce",
+        "statistics": {
+          "samples": 776,
+          "normal_samples": 336,
+          "spam_samples": 440,
+          "empty_samples": 1
+        }
+      },
+      "test": {
+        "file": "chinese.csv",
+        "path": "output/test/chinese.csv",
+        "sha256": "f236caeabd746bb9b847aeed76027d796bc71b39876a4f01d7dca248e3bc1976",
+        "statistics": {
+          "samples": 776,
+          "normal_samples": 326,
+          "spam_samples": 450,
+          "empty_samples": 0
+        }
+      },
+      "overlap_audit": {
+        "train_validation_shared_texts": 0,
+        "train_test_shared_texts": 0,
+        "validation_test_shared_texts": 0
+      }
+    },
+    "en": {
+      "source_file": "english.txt",
+      "source_path": "datasets/english.txt",
+      "source_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+      "seed": 42,
+      "requested_validation_ratio": 0.1,
+      "requested_test_ratio": 0.1,
+      "normalized_samples": 5574,
+      "retained_samples": 5159,
+      "actual_train_ratio": 0.799961,
+      "actual_validation_ratio": 0.100019,
+      "actual_test_ratio": 0.100019,
+      "normalization_statistics": {
+        "total_samples": 5574,
+        "emitted_samples": 5574,
+        "normal_samples": 4827,
+        "spam_samples": 747,
+        "changed_samples": 566,
+        "empty_raw_samples": 0,
+        "empty_normalized_samples": 0,
+        "dropped_empty_samples": 0,
+        "raw_total_chars": 448586,
+        "normalized_total_chars": 445755,
+        "raw_mean_chars": 80.48,
+        "normalized_mean_chars": 79.97,
+        "raw_min_chars": 2,
+        "raw_max_chars": 910,
+        "normalized_min_chars": 2,
+        "normalized_max_chars": 910
+      },
+      "deduplication": {
+        "enabled": true,
+        "input_count": 5574,
+        "unique_count": 5159,
+        "duplicate_count": 415,
+        "conflicting_group_count": 0,
+        "conflict_dropped_count": 0,
+        "retained_count": 5159
+      },
+      "train": {
+        "file": "english.csv",
+        "path": "output/train/english.csv",
+        "sha256": "870d97689896be4f0b9422fc77e8a275ecaa21cb1063bee46ea34eb23b9ac6b1",
+        "statistics": {
+          "samples": 4127,
+          "normal_samples": 3615,
+          "spam_samples": 512,
+          "empty_samples": 0
+        }
+      },
+      "validation": {
+        "file": "english.csv",
+        "path": "output/validation/english.csv",
+        "sha256": "4e70998fc7216d8bade7c79a9baed4689d7bd6cea4dd8ed577747e2127207019",
+        "statistics": {
+          "samples": 516,
+          "normal_samples": 458,
+          "spam_samples": 58,
+          "empty_samples": 0
+        }
+      },
+      "test": {
+        "file": "english.csv",
+        "path": "output/test/english.csv",
+        "sha256": "5d78a85b92eb8362d71753d9b381ead20a9c5bdf3926bb40abaea1ed1bfaf2fd",
+        "statistics": {
+          "samples": 516,
+          "normal_samples": 445,
+          "spam_samples": 71,
+          "empty_samples": 0
+        }
+      },
+      "overlap_audit": {
+        "train_validation_shared_texts": 0,
+        "train_test_shared_texts": 0,
+        "validation_test_shared_texts": 0
+      }
+    }
+  },
+  "total": {
+    "train": {
+      "samples": 10338,
+      "normal_samples": 6177,
+      "spam_samples": 4161,
+      "empty_samples": 0
+    },
+    "validation": {
+      "samples": 1292,
+      "normal_samples": 794,
+      "spam_samples": 498,
+      "empty_samples": 1
+    },
+    "test": {
+      "samples": 1292,
+      "normal_samples": 771,
+      "spam_samples": 521,
+      "empty_samples": 0
+    },
+    "all": {
+      "samples": 12922,
+      "normal_samples": 7742,
+      "spam_samples": 5180,
+      "empty_samples": 1
+    },
+    "normalized_samples": 16547,
+    "retained_samples": 12922,
+    "removed_samples": 3625,
+    "actual_train_ratio": 0.80003095,
+    "actual_validation_ratio": 0.09998452,
+    "actual_test_ratio": 0.09998452
+  }
+}

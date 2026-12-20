@@ -1,0 +1,81 @@
+{
+  "description": "Normalizer validation on the two SMS corpora; not the stage-1 statistics module.",
+  "datasets": {
+    "zh": {
+      "file_name": "chinese.txt",
+      "sha256": "c33bde183e1a9d2aead90bac2f19524e128632c30b421cf8c3f2c655a26349b1",
+      "stats": {
+        "sample_count": 10973,
+        "label_counts": {
+          "0": 3983,
+          "1": 6990
+        },
+        "raw_empty_or_whitespace_only": 44,
+        "normalized_empty": 44,
+        "changed_samples": 9283,
+        "unchanged_samples": 1690,
+        "raw_total_chars": 792273,
+        "normalized_total_chars": 790610,
+        "raw_mean_length": 72.2,
+        "normalized_mean_length": 72.05,
+        "raw_max_length": 405,
+        "normalized_max_length": 405
+      },
+      "per_operation": {
+        "cp1252_control_repaired": 0,
+        "html_entities_decoded": 1,
+        "nfkc_would_change": 8784,
+        "contains_invisible_or_control": 0,
+        "whitespace_trim_or_collapse_would_change": 959
+      },
+      "checks": {
+        "all_outputs_are_str": true,
+        "nonempty_to_empty": 0,
+        "idempotence_failures": 0,
+        "residual_invisible_or_control_samples": 0,
+        "residual_non_ascii_space_whitespace_samples": 0,
+        "samples_with_bad_spacing": 0,
+        "residual_entity_like_samples": 0,
+        "label_counts_unchanged": true
+      }
+    },
+    "en": {
+      "file_name": "english.txt",
+      "sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+      "stats": {
+        "sample_count": 5574,
+        "label_counts": {
+          "ham": 4827,
+          "spam": 747
+        },
+        "raw_empty_or_whitespace_only": 0,
+        "normalized_empty": 0,
+        "changed_samples": 566,
+        "unchanged_samples": 5008,
+        "raw_total_chars": 448586,
+        "normalized_total_chars": 445755,
+        "raw_mean_length": 80.48,
+        "normalized_mean_length": 79.97,
+        "raw_max_length": 910,
+        "normalized_max_length": 910
+      },
+      "per_operation": {
+        "cp1252_control_repaired": 35,
+        "html_entities_decoded": 309,
+        "nfkc_would_change": 15,
+        "contains_invisible_or_control": 35,
+        "whitespace_trim_or_collapse_would_change": 424
+      },
+      "checks": {
+        "all_outputs_are_str": true,
+        "nonempty_to_empty": 0,
+        "idempotence_failures": 0,
+        "residual_invisible_or_control_samples": 0,
+        "residual_non_ascii_space_whitespace_samples": 0,
+        "samples_with_bad_spacing": 0,
+        "residual_entity_like_samples": 0,
+        "label_counts_unchanged": true
+      }
+    }
+  }
+}
